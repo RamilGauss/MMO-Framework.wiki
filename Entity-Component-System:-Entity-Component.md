@@ -8,14 +8,14 @@ Component c;
 entityManager.SetComponent(eid, c);
 ```
 ## 2. Modifying
-2.1. Poor performance, but you can quickly implement the source code.
+2.1. Poor performance, but you can quickly implement the source code.  
 Use this approach when entity has no component.  
 ``` cpp
 Component c;
 c.x = 42; // first copying
 entityManager.SetComponent(eid, c);// second copying
 ```
-2.2. High performance, but long entry in the source code. 
+2.2. High performance, but long entry in the source code.   
 Use this approach when entity already has component.  
 ``` cpp
 auto pC = entityManager.ViewComponent<Component>(eid);
