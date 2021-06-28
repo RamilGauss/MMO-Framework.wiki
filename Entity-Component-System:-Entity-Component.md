@@ -19,8 +19,10 @@ entityManager.SetComponent(eid, c);// second copying
 Use this approach when entity already has component.  
 ``` cpp
 auto pC = entityManager.ViewComponent<Component>(eid);
-pC->x = 42;// Copy at once
-entityManager.UpdateComponent(eid, pC);
+if (pC != nullptr) {
+    pC->x = 42;// Copy at once
+    entityManager.UpdateComponent(eid, pC);
+}
 ```
 ## 3. Removing
 ``` cpp
