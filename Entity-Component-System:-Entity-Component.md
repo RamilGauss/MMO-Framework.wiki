@@ -1,5 +1,5 @@
 # 0. Prepare entity
-Create entity and get entity identity - eid.
+Create entity and get entity identity - eid.  
 auto eid = entityManager.CreateEntity();
 
 ## 1. Adding
