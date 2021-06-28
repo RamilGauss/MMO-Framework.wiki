@@ -9,7 +9,7 @@ entityManager.SetComponent(eid, c);
 ```
 ## 2. Modifying
 2.1. Poor performance, but you can quickly implement the source code.  
-Use this approach when entity has no component.  
+Use this approach in all cases: entity has no component or entity already has component.  
 ``` cpp
 Component c;
 c.x = 42; // first copying
