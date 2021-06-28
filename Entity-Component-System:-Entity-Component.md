@@ -1,0 +1,27 @@
+# 0. Prepare entity
+auto eid = entityManager.CreateEntity();
+
+## 1. Adding
+``` cpp
+Component c;
+entityManager.SetComponent(eid, c);
+```
+## 2. Modifying
+2.1. Poor performance, but you can quickly implement the source code.
+``` cpp
+Component c;
+c.x = 42; // first copying
+entityManager.SetComponent(eid, c);// second copying
+```
+2.2. High performance, but long entry in the source code. 
+``` cpp
+auto pC = entityManager.ViewComponent<Component>(eid);
+pC->x = 42;// Copy at once
+entityManager.UpdateComponent(eid, pC);
+```
+## 3. Removing
+``` cpp
+entityManager.RemoveComponent<Component>(eid);
+```
+## 4. Does it has?
+auto hasComponent = entityManager.HasComponent<Component>(eid);
