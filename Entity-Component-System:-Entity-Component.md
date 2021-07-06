@@ -29,4 +29,6 @@ if (pC != nullptr) {
 entityManager.RemoveComponent<Component>(eid);
 ```
 ## 4. Does it has?
+``` cpp
 auto hasComponent = entityManager.HasComponent<Component>(eid);
+```
