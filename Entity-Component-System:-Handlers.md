@@ -38,7 +38,7 @@ public:
 	void Handle() override {}
 };
 
-struct TButtonClickHandlerComponent
+struct TButtonClickHandlerComponent : public nsEcsFramework::IComponent
 {
 	IButtonClickHandler* p = nullptr;
 	std::string buttonRef;// интерпретируется как комбобокс со списком всех кнопок в этом префабе
