@@ -8,13 +8,14 @@ Example: KeyBoardHandlerComponent {}
 
 
 Пример работы кастомного обработчика. Допутим есть иерархия:
-...
-|
-| Entity - {WindowComponent, CustomButtoPrefabHandlerComponent}
-   |  
-   |  (Prefab)
-   |->Entity {ButtonComponent, ButtonClickHandlerComponent, ...}
+``` cpp
+...  
+|  
+| Entity - {WindowComponent, CustomButtoPrefabHandlerComponent}  
+   |   
+   |  (Prefab)  
+   |->Entity {ButtonComponent, ButtonClickHandlerComponent, ...}  
       |
       |->...
-
+```
 Метод объекта ButtonClickHandlerComponent вызовется в случае клика на кнопку и владеющее этой кнопкой окно получит событие через другой обработчик CustomButtoPrefabHandlerComponent. По сути префаб декларирует внешнему миру какие события от него можно получить. ButtonClickHandlerComponent - внутренняя кухня префаба.
