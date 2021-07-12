@@ -5,3 +5,16 @@ Handler types:
 Example: KeyBoardHandlerComponent {}
  - Local. ButtonClickComponent.
  - Descending. Если событие произошло, то поиск обработчика происходит путем поднятие по родителю вверх, пока не встретится обработчик, либо не встретится другой префаб. PhysicCollisionComponent, CustomPrefabComponent (можно декларировать свой).
+
+
+Пример работы кастомного обработчика. Допутим есть иерархия:
+...
+|
+| Entity - {WindowComponent, CustomButtoPrefabHandlerComponent}
+   |  
+   |  (Prefab)
+   |->Entity {ButtonComponent, ButtonClickHandlerComponent, ...}
+      |
+      |->...
+
+Метод объекта ButtonClickHandlerComponent вызовется в случае клика на кнопку и владеющее этой кнопкой окно получит событие через другой обработчик CustomButtoPrefabHandlerComponent. По сути префаб декларирует внешнему миру какие события от него можно получить. ButtonClickHandlerComponent - внутренняя кухня префаба.
