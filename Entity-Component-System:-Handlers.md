@@ -3,7 +3,7 @@
 Handler types:  
  - Global. Глобальный, где бы не находился Entity.
 Example: KeyBoardHandlerComponent {}
- - Descending. Если событие произошло, то поиск обработчика происходит путем поднятие по родителю вверх, пока не встретится обработчик, либо не встретится другой префаб. PhysicCollisionComponent, CustomPrefabComponent (можно декларировать свой).
+ - Descending. Если событие произошло, то поиск обработчика происходит путем поднятия по родителю вверх, пока не встретится обработчик, либо не встретится другой префаб. PhysicCollisionComponent, CustomPrefabComponent (можно декларировать свой).
  - Reference. ButtonClickComponent. Со ссылкой на Entity.
 
 Пример работы кастомного обработчика. Допустим есть иерархия:
