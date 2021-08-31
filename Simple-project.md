@@ -9,7 +9,7 @@ Peoject root
     |
     |->Features - папка с узлами систем (в понимании ECS)
     |
-    |->Handlers - папка с обработчиками [https://github.com/RamilGauss/MMO-Framework/wiki/Handlers]
+    |->Handlers - [папка с обработчиками](https://github.com/RamilGauss/MMO-Framework/wiki/Handlers)
     |
     |->Generated files
     |
