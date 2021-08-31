@@ -1,6 +1,5 @@
 Типичная файловая иерархия проекта:
 
-``` cpp
 Peoject root
     |
     |->Resources - папка с ресурсами
@@ -18,4 +17,3 @@ Peoject root
     |->Prefabs
     |
     |->myProject.project
-```
