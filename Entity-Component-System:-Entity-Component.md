@@ -34,3 +34,21 @@ entityManager.RemoveComponent<Component>(eid);
 ``` cpp
 auto hasComponent = entityManager.HasComponent<Component>(eid);
 ```
+## 5. Get an entity by unique value of the component
+``` cpp
+struct TNameComponent : IComponent
+{
+    std::string value;
+
+    bool IsLess(const IComponent* pOther) const override
+    {
+        return value < pOther->value;
+    }
+    bool IsEqual(const IComponent* pOther) const override
+    {
+        return value == pOther->value;
+    }
+};
+// Syntax sugar
+auto entityManager.GetByUnique<Component>({"some str"});
+```
