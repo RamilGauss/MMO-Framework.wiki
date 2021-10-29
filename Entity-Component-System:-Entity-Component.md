@@ -36,7 +36,7 @@ auto hasComponent = entityManager.HasComponent<Component>(eid);
 ```
 ## 5. Get an entity by unique value of the component
 ``` cpp
-struct TNameComponent : IComponent
+struct TNameComponent : nsECSFrameowrk::IComponent
 {
     std::string value;
 
