@@ -50,5 +50,32 @@ struct TNameComponent : nsECSFramework::IComponent
     }
 };
 // Syntax sugar
-auto entityManager.GetByUnique<Component>({"some str"});
+auto entityId = entityManager.GetByUnique<TNameComponent>({"some str"});
+if (entityId != nsECSFramework::None) {
+    // Do some
+}
 ```
+
+## 6. Get entities by value of the component
+``` cpp
+struct TNameComponent : nsECSFramework::IComponent
+{
+    std::string value;
+
+    bool IsLess(const IComponent* pOther) const override
+    {
+        return value < pOther->value;
+    }
+    bool IsEqual(const IComponent* pOther) const override
+    {
+        return value == pOther->value;
+    }
+};
+// Syntax sugar
+TEntityList* entities = entityManager.GetByValue<TNameComponent>({"some str"});
+```
+## 7. Get all entities that has the component
+``` cpp
+TEntityList* entities = entityManager.GetByHas<TNameComponent>();
+```
+
