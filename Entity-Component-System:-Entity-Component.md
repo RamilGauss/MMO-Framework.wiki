@@ -38,15 +38,14 @@ auto hasComponent = entityManager.HasComponent<Component>(eid);
 ``` cpp
 struct TNameComponent : nsECSFramework::IComponent
 {
-    std::string value;
-
+    std::string name;
     bool IsLess(const IComponent* pOther) const override
     {
-        return value < pOther->value;
+        return name < ((const TNameComponent*)(pOther))->name;
     }
     bool IsEqual(const IComponent* pOther) const override
     {
-        return value == pOther->value;
+        return name == ((const TNameComponent*) (pOther))->name;
     }
 };
 // Syntax sugar
@@ -60,15 +59,14 @@ if (entityId != nsECSFramework::None) {
 ``` cpp
 struct TNameComponent : nsECSFramework::IComponent
 {
-    std::string value;
-
+    std::string name;
     bool IsLess(const IComponent* pOther) const override
     {
-        return value < pOther->value;
+        return name < ((const TNameComponent*)(pOther))->name;
     }
     bool IsEqual(const IComponent* pOther) const override
     {
-        return value == pOther->value;
+        return name == ((const TNameComponent*) (pOther))->name;
     }
 };
 // Syntax sugar
