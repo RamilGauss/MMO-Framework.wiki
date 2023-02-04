@@ -28,6 +28,8 @@ pCComponent->value = new C();
 ``` cpp
 mEntMng->ViewComponent<SizeComponent>(eid)->pOwner = dynamic_cast<Size>(pCComponent->value);// аналогично и для Pos, Color, Title.
 ```
+Для автомотизации используется TPropertyManager, в настройках которого заданы деревья, которые отражают дерево из модуля и содержат пары Component <-> Type (для конвертации).
+
 Это делается для следующих этапов - Builder. В BuilderFeature обрабатывается реакция на добавление значений компонентов-свойств.
 Для реакции на добавление компонента Size:
 ``` cpp
