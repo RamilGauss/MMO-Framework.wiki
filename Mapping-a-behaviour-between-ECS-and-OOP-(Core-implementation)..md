@@ -58,7 +58,28 @@ void Execute()
 ### Вызов методов объектов из модулей
 
 Если нужно, например, отправить какие-то данные (не важно какой компонент и из чего состоит).
-Нужно создать Entity с номером сессии (который был получен от клиента, и в случае если от сервера можно хранить сессию сервера)
+Нужно создать Entity с номером сессии (который был получен от клиента, или в случае запрос на сервера - можно хранить сессию сервера)
 добавить отправляемый компонент и пометить тэгом для реакции системы на отправку.
+
 ![image](https://user-images.githubusercontent.com/5641263/216755412-cdd75ecb-67cb-4ae9-b6b8-a4530e811adb.png)
 
+Допустим существует реактивная система с накоплением событий, в которой есть реакция на добавление компонента SendTagComponent.
+Нужно всего лишь перечислить все компоненты (кроме тэга и номера сессии), которыми владеет Entity, и сериализовать данные компонентов и вызвать метод SendPacket.
+
+``` cpp
+mEntMng->GetComponentList(eid, typeIdentifierList);
+
+auto componentReflection = nsTornadoEngine::Project()->mScenePartAggregator->mComponents;
+componentReflection->mEntMng->SetEntityManager(pEntMng);
+
+for (auto rtti : typeIdentifierList) {
+    if (rtti == sendTagRtti || rtti == sessionIdRtti) {
+        continue;
+    }
+    auto pC = componentReflection->mEntMng->ViewComponent(mEntMng, eid, rtti);
+    
+    std::string json;
+    componentReflection->mJson->Serialize(pC, json, rtti);
+    ...
+}
+```
