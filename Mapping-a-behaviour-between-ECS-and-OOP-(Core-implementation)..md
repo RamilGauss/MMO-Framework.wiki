@@ -72,6 +72,9 @@ mEntMng->GetComponentList(eid, typeIdentifierList);
 auto componentReflection = nsTornadoEngine::Project()->mScenePartAggregator->mComponents;
 componentReflection->mEntMng->SetEntityManager(pEntMng);
 
+auto netTransport = nsECSFramework::SingleComponent<NetTransportComponent>();
+auto sessionId = mEntMng->ViewComponent<SessionIdComponent>(eid)->value;
+
 for (auto rtti : typeIdentifierList) {
     if (rtti == sendTagRtti || rtti == sessionIdRtti) {
         continue;
@@ -80,6 +83,7 @@ for (auto rtti : typeIdentifierList) {
     
     std::string json;
     componentReflection->mJson->Serialize(pC, json, rtti);
-    ...
+    
+    netTransport->SendPacket(sessionId, json.c_str(), json.size());
 }
 ```
