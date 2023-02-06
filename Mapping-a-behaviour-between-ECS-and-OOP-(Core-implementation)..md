@@ -102,3 +102,5 @@ for (auto rtti : typeIdentifierList) {
     netTransport->SendPacket(sessionId, json.c_str(), json.size());
 }
 ```
+## Разделение данных и компонентов между модулями
+
