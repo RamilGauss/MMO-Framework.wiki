@@ -10,14 +10,14 @@ Example: KeyBoardHandlerComponent {}
 ``` cpp
 ...  
 |  
-| Entity - {WindowComponent, CustomButtoPrefabHandlerComponent}  
+| Entity - {WindowComponent, CustomButtonPrefabHandlerComponent}  
    |   
    |  (Prefab)  
    |->Entity {ButtonComponent, ButtonClickHandlerComponent, ...}  
       |
       |->...
 ```
-Метод объекта ButtonClickHandlerComponent вызовется в случае клика на кнопку и владеющее этой кнопкой окно получит событие через другой обработчик CustomButtoPrefabHandlerComponent. По сути префаб декларирует внешнему миру какие события от него можно получить. ButtonClickHandlerComponent - внутренняя кухня префаба.
+Метод объекта ButtonClickHandlerComponent вызовется в случае клика на кнопку и владеющее этой кнопкой окно получит событие через другой обработчик CustomButtonPrefabHandlerComponent. По сути префаб декларирует внешнему миру какие события от него можно получить. ButtonClickHandlerComponent - внутренняя кухня префаба.
 
 
 ``` cpp
