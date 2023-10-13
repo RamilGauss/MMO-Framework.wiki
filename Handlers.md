@@ -42,7 +42,7 @@ public:
 
 struct TTargetHandlerComponent : public nsECSFramework::IComponent
 {
-        std::string handlerTargetGuid; // интерпретируется как комбобокс со списком всех кнопок в этом префабе
+        std::string entityGuid; // интерпретируется как комбобокс со списком всех кнопок в этом префабе
 	std::string handlerType; // = "TOkButtonClickHandler"
 	void* p = nullptr; // IButtonClickHandler
 };
