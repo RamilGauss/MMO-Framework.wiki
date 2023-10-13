@@ -40,15 +40,16 @@ public:
 	void Handle() override {}
 };
 
-struct THandlerTargetComponent : public nsECSFramework::IComponent
+struct TTargetHandlerComponent : public nsECSFramework::IComponent
 {
-        std::string handlerTargetGuid;// интерпретируется как комбобокс со списком всех кнопок в этом префабе
+        std::string handlerTargetGuid; // интерпретируется как комбобокс со списком всех кнопок в этом префабе
+	std::string handlerType; // = "TOkButtonClickHandler"
+	void* p = nullptr; // IButtonClickHandler
 };
-
-struct TButtonClickHandlerComponent : public nsECSFramework::IComponent
+struct TGlobalHandlerComponent : public nsECSFramework::IComponent
 {
-	std::string handlerType;// = "TOkButtonClickHandler"
-	IButtonClickHandler* p = nullptr;
+	std::string handlerType;
+	void* p = nullptr;
 };
 ```
 
