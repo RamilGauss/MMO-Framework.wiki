@@ -26,9 +26,15 @@ Example: KeyBoardHandlerComponent {}
 
 
 ``` cpp
-class IHandler {}; // основа для всех обработчиков, std::map<Rtti, std::list<IHandler*>>
+class IGlobalHandler {};
+class ITargetHandler {};
 
-class IButtonClickHandler : public IHandler
+class IButtonClickHandler : public ITargetHandler
+{
+public:
+	virtual void Handle() = 0;
+};
+class IKeyboardHandler : public IGlobalHandler
 {
 public:
 	virtual void Handle() = 0;
